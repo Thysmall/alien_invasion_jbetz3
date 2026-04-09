@@ -1,3 +1,9 @@
+"""
+Name: Alien Invasion
+Author: Jordan Betz
+Description: Arcade style bullet hell video game
+Date: 4/8/2026
+"""
 import sys
 import pygame
 from settings import Settings

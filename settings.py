@@ -1,3 +1,9 @@
+"""
+Name: Alien Invasion
+Author: Jordan Betz
+Description: Arcade style bullet hell video game
+Date: 4/8/2026
+"""
 from pathlib import Path
 class Settings:
     """Stores settings for all files
