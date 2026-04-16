@@ -40,6 +40,12 @@ class Ship:
         self.moving_slow = False
         self.arsenal = arsenal
         
+    def _center_ship(self):
+        """Centers the ship on the screen
+        """
+        self.rect.midbottom = self.boundaries.midbottom
+        self.x = int(self.rect.x)
+        
     def update(self):
         """Runs update functions for the ship
         """
@@ -79,3 +85,17 @@ class Ship:
             bool: If the bullet was shot or not. Used for sound effect
         """
         return self.arsenal.fire_bullet()
+
+    def check_collisions(self, other_group):
+        """Checks if the ship collided with a passed in group
+
+        Args:
+            other_group (Group): A passed in group of sprites
+
+        Returns:
+            bool: True or false if it has collided or not
+        """
+        if pygame.sprite.spritecollideany(self, other_group): # type: ignore
+            self._center_ship()
+            return True
+        return False
