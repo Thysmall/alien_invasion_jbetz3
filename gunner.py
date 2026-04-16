@@ -7,6 +7,7 @@ Date: 4/15/2026
 import pygame
 from pygame.sprite import Sprite
 from typing import TYPE_CHECKING
+from random import random
 
 if TYPE_CHECKING:
     from alien_fleet import AlienFleet
@@ -37,9 +38,13 @@ class Gunner(Sprite):
         self.x = int(self.rect.x)
         self.y = int(self.rect.y)
         
+        self.shoot_chance = self.settings.gunner_shoot_chance
+        
     def update(self):
         """Moves the gunner
         """
+        self._shoot()
+        
         temp_speed = self.settings.fleet_speed
         
         self.x += temp_speed * self.fleet.fleet_direction
@@ -58,3 +63,8 @@ class Gunner(Sprite):
         """Draws the gunner
         """
         self.screen.blit(self.image,self.rect)
+        
+    def _shoot(self):
+        temp_roll = random()
+        if temp_roll <= self.shoot_chance:
+            self.fleet.alien_arsenal.fire_gunner_bullet(self)

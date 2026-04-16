@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 from alien import Alien
 from gunner import Gunner
 from random import random
+from alien_arsenal import AlienArsenal
 
 if TYPE_CHECKING:
     from alien_invasion import AlienInvasion
@@ -23,6 +24,7 @@ class AlienFleet:
         self.fleet = pygame.sprite.Group()
         self.fleet_direction = self.settings.fleet_direction
         self.fleet_drop_speed = self.settings.fleet_drop_speed
+        self.alien_arsenal = AlienArsenal(game)
         
         self.create_fleet()
         
@@ -144,6 +146,7 @@ class AlienFleet:
         """Check if the fleet needs to change direction and moves the fleet
         """
         self._check_fleet_edges()
+        self.alien_arsenal.update_alien_arsenal()
         self.fleet.update()
         
     def draw(self):
@@ -152,6 +155,7 @@ class AlienFleet:
         alien: 'Alien'
         for alien in self.fleet:
             alien.draw_alien()
+        self.alien_arsenal.draw()
             
     def check_collisions(self, other_group):
         """Checks collisions between the fleet and a passed in group

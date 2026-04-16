@@ -69,6 +69,10 @@ class AlienInvasion:
         if self.ship.check_collisions(self.alien_fleet.fleet):
             self._check_game_status()
             # subtract one life if possible
+            
+        # check collisions for the ship against enemy bullets
+        if self.ship.check_collisions(self.alien_fleet.alien_arsenal.alien_arsenal):
+            self._check_game_status()
         
         # check collisisons for aliens and bottom of screen
         if self.alien_fleet.check_fleet_bottom():
@@ -101,6 +105,7 @@ class AlienInvasion:
         """
         self.ship.arsenal.arsenal.empty()
         self.alien_fleet.fleet.empty()
+        self.alien_fleet.alien_arsenal.alien_arsenal.empty()
         self.alien_fleet.create_fleet()
 
     def _update_screen(self):
