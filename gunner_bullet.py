@@ -28,7 +28,7 @@ class GunnerBullet(Sprite):
         #Image creation
         self.image = pygame.image.load(self.settings.gunner_bullet_file)
         self.image = pygame.transform.scale(self.image,
-            (self.settings.bullet_w,self.settings.bullet_h)
+            (self.settings.gunner_bullet_w,self.settings.gunner_bullet_h)
             )
         self.image = pygame.transform.flip(self.image, False, True)
         
@@ -40,7 +40,7 @@ class GunnerBullet(Sprite):
     def update(self):
         """Moves the bullet
         """
-        self.y += self.settings.bullet_speed
+        self.y += self.settings.gunner_bullet_speed
         self.rect.y = self.y
         
     def draw_gunner_bullet(self):

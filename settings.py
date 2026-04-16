@@ -18,8 +18,8 @@ class Settings:
         
         #Ship settings
         self.ship_file = Path.cwd() / 'Assets' / 'images' / 'ship2(no bg).png'
-        self.ship_w = 40
-        self.ship_h = 60
+        self.ship_w = 30
+        self.ship_h = 50
         self.ship_speed = 5
         self.starting_ship_count = 3
         
@@ -41,6 +41,9 @@ class Settings:
         self.fleet_direction = 1
         self.fleet_drop_speed = 40
         self.gunner_chance = 0.2
-        self.gunner_shoot_chance = 0.01
+        self.gunner_shoot_chance = 0.02
+        self.gunner_bullet_speed = 3
+        self.gunner_bullet_w = 25
+        self.gunner_bullet_h = 50
         
         self.impact_sound = Path.cwd() / 'Assets' / 'sound' / 'impactSound.mp3'
