@@ -53,6 +53,7 @@ class AlienInvasion:
     def run_game(self):
         """Runs functions of game while playing
         """
+        sleep(1)
         while self.running:
             self._check_events()
             if self.game_active:
