@@ -45,6 +45,7 @@ class Ship:
         """
         self.rect.midbottom = self.boundaries.midbottom
         self.x = int(self.rect.x)
+        self.y = int(self.rect.y)
         
     def update(self):
         """Runs update functions for the ship
