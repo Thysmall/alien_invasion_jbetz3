@@ -65,6 +65,8 @@ class Gunner(Sprite):
         self.screen.blit(self.image,self.rect)
         
     def _shoot(self):
+        """Makes the gunner shoot a bullet if it hits an odd
+        """
         temp_roll = random()
         if temp_roll <= self.shoot_chance:
             self.fleet.alien_arsenal.fire_gunner_bullet(self)

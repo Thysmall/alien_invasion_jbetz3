@@ -13,7 +13,7 @@ if TYPE_CHECKING:
     from gunner import Gunner
 
 class GunnerBullet(Sprite):
-    """Stores functions about bullets
+    """Stores functions about bullets from gunner aliens
 
     Args:
         Sprite (class): Used for collisions 
@@ -38,12 +38,12 @@ class GunnerBullet(Sprite):
         self.y = int(self.rect.y)
         
     def update(self):
-        """Moves the bullet
+        """Moves the gunner bullet
         """
         self.y += self.settings.gunner_bullet_speed
         self.rect.y = self.y
         
     def draw_gunner_bullet(self):
-        """Draws the bullet
+        """Draws the gunner bullet
         """
         self.screen.blit(self.image,self.rect)

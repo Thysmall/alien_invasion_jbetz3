@@ -14,7 +14,7 @@ if TYPE_CHECKING:
     
 
 class AlienArsenal:
-    """Stores funcitons for managing the ammo supply
+    """Stores funcitons for managing the aliens bullets
     """
     def __init__(self, game: 'AlienInvasion') -> None:
         self.game = game
