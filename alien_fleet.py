@@ -7,6 +7,8 @@ Date: 4/15/2026
 import pygame
 from typing import TYPE_CHECKING
 from alien import Alien
+from gunner import Gunner
+from random import random
 
 if TYPE_CHECKING:
     from alien_invasion import AlienInvasion
@@ -115,7 +117,11 @@ class AlienFleet:
             current_x (int): x value to place alien
             current_y (int): y value to place alien
         """
-        new_alien = Alien(self, current_x, current_y)
+        temp_roll = random()
+        if temp_roll <= self.settings.gunner_chance:
+            new_alien = Gunner(self, current_x, current_y)
+        else:
+            new_alien = Alien(self, current_x, current_y)  
         self.fleet.add(new_alien)
         
     def _check_fleet_edges(self):

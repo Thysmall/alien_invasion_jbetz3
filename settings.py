@@ -33,10 +33,12 @@ class Settings:
         
         #Alien settings
         self.alien_file = Path.cwd() / 'Assets' / 'images' / 'enemy_4.png'
+        self.gunner_file = Path.cwd() / 'Assets' / 'images' / 'gunner.png'
         self.alien_w = 40
         self.alien_h = 40
         self.fleet_speed = 2
         self.fleet_direction = 1
         self.fleet_drop_speed = 40
+        self.gunner_chance = 0.2
         
         self.impact_sound = Path.cwd() / 'Assets' / 'sound' / 'impactSound.mp3'
