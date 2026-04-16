@@ -2,7 +2,7 @@
 Name: Alien Invasion
 Author: Jordan Betz
 Description: Arcade style bullet hell video game
-Date: 4/8/2026
+Date: 4/15/2026
 """
 import pygame
 from typing import TYPE_CHECKING

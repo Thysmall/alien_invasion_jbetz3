@@ -1,3 +1,9 @@
+"""
+Name: Alien Invasion
+Author: Jordan Betz
+Description: Arcade style bullet hell video game
+Date: 4/15/2026
+"""
 class GameStats():
     """Contains volatile stats
     """
