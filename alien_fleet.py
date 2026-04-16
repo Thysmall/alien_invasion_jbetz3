@@ -26,7 +26,6 @@ class AlienFleet:
         self.fleet_drop_speed = self.settings.fleet_drop_speed
         self.alien_arsenal = AlienArsenal(game)
         
-        self.create_fleet()
         
     def create_fleet(self):
         """Creates the fleet of aliens using smaller functions
