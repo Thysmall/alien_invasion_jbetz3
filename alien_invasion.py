@@ -12,6 +12,8 @@ from arsenal import Arsenal
 from alien_fleet import AlienFleet
 from game_stats import GameStats
 from time import sleep
+from button import Button
+from hud import HUD
 
 class AlienInvasion:
     """Main run file that manages the game and its functions
@@ -19,7 +21,7 @@ class AlienInvasion:
     def __init__(self) -> None:
         pygame.init()
         self.settings = Settings()
-        self.game_stats = GameStats(self.settings.starting_ship_count)
+        self.settings.initialize_dynamic_settings()
         
         #Create window
         self.screen = pygame.display.set_mode(
@@ -32,6 +34,9 @@ class AlienInvasion:
         self.bg = pygame.transform.scale(self.bg,
             (self.settings.screen_w,self.settings.screen_h)
             )
+        
+        self.game_stats = GameStats(self)
+        self.HUD = HUD(self)
         
         #Initialize running and running rate
         self.running = True
@@ -48,12 +53,13 @@ class AlienInvasion:
         self.ship = Ship(self, Arsenal(self))
         self.alien_fleet = AlienFleet(self)
         self.alien_fleet.create_fleet()
-        self.game_active = True
+        
+        self.play_button = Button(self, 'Play')
+        self.game_active = False
         
     def run_game(self):
         """Runs functions of game while playing
         """
-        sleep(1)
         while self.running:
             self._check_events()
             if self.game_active:
@@ -80,14 +86,21 @@ class AlienInvasion:
             self._check_game_status()
         
         # check collisions of projectiles and aliens
-        collissions = self.alien_fleet.check_collisions(self.ship.arsenal.arsenal)
-        if collissions:
+        collisions = self.alien_fleet.check_collisions(self.ship.arsenal.arsenal)
+        if collisions:
             self.impact_sound.play()
             self.impact_sound.fadeout(500)
+            self.game_stats.update(collisions)
+            self.HUD.update_scores()
         
         # check if fleet is destroyed
         if self.alien_fleet.check_destroyed_status():
-            self._reset_level()     
+            self._reset_level()
+            self.settings.increase_difficulty()
+            # update game stats level
+            self.game_stats.update_level()
+            # update HUD view
+            self.HUD.update_level()  
             
     def _check_game_status(self):
         """Changes lives and resets or stops game when run
@@ -108,6 +121,17 @@ class AlienInvasion:
         self.alien_fleet.fleet.empty()
         self.alien_fleet.alien_arsenal.alien_arsenal.empty()
         self.alien_fleet.create_fleet()
+        
+    def restart_game(self):
+        """Resets all values needed to start a new game
+        """
+        self.settings.initialize_dynamic_settings()
+        self.game_stats.reset_stats()
+        self.HUD.update_scores()
+        self._reset_level()
+        self.ship._center_ship()
+        self.game_active = True
+        pygame.mouse.set_visible(False)
 
     def _update_screen(self):
         """Draws background and other file draw functions then displays
@@ -115,6 +139,12 @@ class AlienInvasion:
         self.screen.blit(self.bg,(0,0))
         self.ship.draw()
         self.alien_fleet.draw()
+        self.HUD.draw()
+        
+        if not self.game_active:
+            self.play_button.draw()
+            pygame.mouse.set_visible(True)
+
         pygame.display.flip()
 
     def _check_events(self):
@@ -123,12 +153,22 @@ class AlienInvasion:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
+                self.game_stats.save_scores()
                 pygame.quit()
                 sys.exit()
             elif event.type == pygame.KEYDOWN:
                 self._check_keydown_events(event)
             elif event.type == pygame.KEYUP:
                 self._check_keyup_events(event)
+            elif event.type == pygame.MOUSEBUTTONDOWN:
+                self._check_button_clicked()
+                
+    def _check_button_clicked(self):
+        """Starts a new game if the play button is clicked
+        """
+        mouse_pos = pygame.mouse.get_pos()
+        if self.play_button.check_clicked(mouse_pos):
+            self.restart_game()
     
     def _check_keyup_events(self,event):
         """Inputs keyup events and acts based on the key pressed
@@ -171,6 +211,7 @@ class AlienInvasion:
                 
         elif event.key == pygame.K_q:
             self.running = False
+            self.game_stats.save_scores()
             pygame.quit()
             sys.exit()
 
