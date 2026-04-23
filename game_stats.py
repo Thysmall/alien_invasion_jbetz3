@@ -80,8 +80,11 @@ class GameStats():
         Args:
             collisions (Dict[Unknown, List[Unknown]]): A list of collissions
         """
-        for alien in collisions.values():
-            self.score += self.settings.alien_points
+        for alien in collisions.keys():
+            if type(alien).__name__ == 'Alien':
+                self.score += self.settings.alien_points
+            elif type(alien).__name__ == 'Gunner':
+                self.score += self.settings.gunner_points
         # print(f'Score: {self.score}')
         
     def update_level(self):
