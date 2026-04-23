@@ -15,6 +15,7 @@ from time import sleep
 from button import Button
 from hud import HUD
 from hit_box import HitBox
+from text_box import TextBox
 
 class AlienInvasion:
     """Main run file that manages the game and its functions
@@ -38,6 +39,7 @@ class AlienInvasion:
         
         self.game_stats = GameStats(self)
         self.HUD = HUD(self)
+        self.text_box = TextBox(self)
         
         #Initialize running and running rate
         self.running = True
@@ -146,6 +148,7 @@ class AlienInvasion:
         self.HUD.draw()
         
         if not self.game_active:
+            self.text_box.draw()
             self.play_button.draw()
             pygame.mouse.set_visible(True)
 
