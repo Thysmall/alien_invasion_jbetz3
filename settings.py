@@ -22,6 +22,9 @@ class Settings:
         self.ship_file = Path.cwd() / 'Assets' / 'images' / 'ship2(no bg).png'
         self.ship_w = 30
         self.ship_h = 50
+        self.hit_box_file = Path.cwd() / 'Assets' / 'images' / 'hitBox.png'
+        self.hit_box_w = 15
+        self.hit_box_h = 15
 
         
         #Bullet settings
@@ -36,8 +39,7 @@ class Settings:
         self.alien_w = 40
         self.alien_h = 40
         self.fleet_direction = 1
-        self.gunner_chance = 0.2
-        self.gunner_shoot_chance = 0.02
+        self.gunner_shoot_chance = 0.012
         self.gunner_bullet_speed = 3
         self.gunner_bullet_w = 25
         self.gunner_bullet_h = 50
@@ -68,10 +70,13 @@ class Settings:
         self.fleet_speed = 2 
         self.fleet_drop_speed = 40
         self.alien_points = 50
+        self.gunner_chance = 0.2
+        self.gunner_points = 75
         
     def increase_difficulty(self):
         """Increases values to make the game harder
         """
         self.ship_speed *= self.difficulty_scale
         self.bullet_speed *= self.difficulty_scale
-        self.fleet_speed *= self.difficulty_scale
+        self.fleet_speed *= (self.difficulty_scale - 0.05)
+        self.gunner_chance *= self.difficulty_scale

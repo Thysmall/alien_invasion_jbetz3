@@ -14,6 +14,7 @@ from game_stats import GameStats
 from time import sleep
 from button import Button
 from hud import HUD
+from hit_box import HitBox
 
 class AlienInvasion:
     """Main run file that manages the game and its functions
@@ -51,6 +52,7 @@ class AlienInvasion:
         
         #Create ship
         self.ship = Ship(self, Arsenal(self))
+        self.hit_box = HitBox(self)
         self.alien_fleet = AlienFleet(self)
         self.alien_fleet.create_fleet()
         
@@ -64,6 +66,7 @@ class AlienInvasion:
             self._check_events()
             if self.game_active:
                 self.ship.update()
+                self.hit_box.update()
                 self.alien_fleet.update_fleet()
                 self._check_collisions()
             self._update_screen()
@@ -73,12 +76,12 @@ class AlienInvasion:
         """Runs different functions based on different collissions being checked
         """
         # check collisisons for ship
-        if self.ship.check_collisions(self.alien_fleet.fleet):
+        if self.hit_box.check_collisions(self.alien_fleet.fleet):
             self._check_game_status()
             # subtract one life if possible
             
         # check collisions for the ship against enemy bullets
-        if self.ship.check_collisions(self.alien_fleet.alien_arsenal.alien_arsenal):
+        if self.hit_box.check_collisions(self.alien_fleet.alien_arsenal.alien_arsenal):
             self._check_game_status()
         
         # check collisisons for aliens and bottom of screen
@@ -138,6 +141,7 @@ class AlienInvasion:
         """
         self.screen.blit(self.bg,(0,0))
         self.ship.draw()
+        self.hit_box.draw()
         self.alien_fleet.draw()
         self.HUD.draw()
         
@@ -194,17 +198,17 @@ class AlienInvasion:
         Args:
             event (KEYDOWN): Used to get key that activated event
         """
-        if event.key == pygame.K_RIGHT:
+        if event.key == pygame.K_RIGHT and self.game_active:
             self.ship.moving_right = True
-        elif event.key == pygame.K_LEFT:
+        elif event.key == pygame.K_LEFT and self.game_active:
             self.ship.moving_left = True
-        elif event.key == pygame.K_UP:
+        elif event.key == pygame.K_UP and self.game_active:
             self.ship.moving_up = True
-        elif event.key == pygame.K_DOWN:
+        elif event.key == pygame.K_DOWN and self.game_active:
             self.ship.moving_down = True
-        elif event.key == pygame.K_LSHIFT:
+        elif event.key == pygame.K_LSHIFT and self.game_active:
             self.ship.moving_slow = True
-        elif event.key == pygame.K_SPACE:
+        elif event.key == pygame.K_SPACE and self.game_active:
             if self.ship.fire():
                 self.laser_sound.play()
                 self.laser_sound.fadeout(250)

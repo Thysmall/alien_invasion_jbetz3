@@ -87,16 +87,4 @@ class Ship:
         """
         return self.arsenal.fire_bullet()
 
-    def check_collisions(self, other_group):
-        """Checks if the ship collided with a passed in group
-
-        Args:
-            other_group (Group): A passed in group of sprites
-
-        Returns:
-            bool: True or false if it has collided or not
-        """
-        if pygame.sprite.spritecollideany(self, other_group): # type: ignore
-            self._center_ship()
-            return True
-        return False
+    
