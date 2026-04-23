@@ -79,4 +79,4 @@ class Settings:
         self.ship_speed *= self.difficulty_scale
         self.bullet_speed *= self.difficulty_scale
         self.fleet_speed *= (self.difficulty_scale - 0.05)
-        self.gunner_chance *= self.difficulty_scale
+        self.gunner_chance *= (self.difficulty_scale + 0.03)

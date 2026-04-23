@@ -89,6 +89,8 @@ class GameStats():
         
     def update_level(self):
         self.level += 1
+        if self.level % 3 == 0:
+            self.ships_left += 1
         # print(self.level)
     
         
